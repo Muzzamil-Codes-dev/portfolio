@@ -69,7 +69,7 @@ body {
   }
 
   .section {
-    @apply py-16 md:py-24;
+    @apply py-8 md:py-12;
   }
 
   .section-label {
@@ -81,7 +81,7 @@ body {
   }
 
   .display {
-    @apply font-display uppercase leading-[0.92] tracking-tight;
+    @apply font-display font-bold leading-[1.08] tracking-[-0.04em];
   }
 
   /* Square buttons with a hard offset shadow on hover. */

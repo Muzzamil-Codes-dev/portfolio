@@ -15,13 +15,13 @@ export function ProjectCard({
       <Link
         href={`/projects/${project.slug}`}
         className={`flex min-h-[220px] flex-col justify-between bg-panel p-6 text-panel-ink ${
-          featured ? "lg:min-h-[340px] lg:w-1/2 lg:p-8" : ""
+          featured ? "lg:min-h-[340px] lg:w-1/2" : ""
         }`}
       >
         <div>
           <h3
-            className={`display transition-colors duration-150 group-hover:text-[#ffc93c] ${
-              featured ? "text-4xl lg:text-6xl" : "text-3xl"
+            className={`display break-words transition-colors duration-150 group-hover:text-[#ffc93c] ${
+              featured ? "text-4xl lg:text-5xl" : "text-3xl"
             }`}
           >
             {project.title}
@@ -30,7 +30,7 @@ export function ProjectCard({
         </div>
       </Link>
 
-      <div className={`flex flex-1 flex-col justify-between gap-6 p-6 ${featured ? "lg:p-8" : ""}`}>
+      <div className="flex flex-1 flex-col justify-between gap-6 p-6">
         <p className={`leading-relaxed text-muted ${featured ? "text-base lg:text-lg" : "text-sm"}`}>
           {project.summary}
         </p>

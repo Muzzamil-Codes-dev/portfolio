@@ -7,7 +7,7 @@ export function Contact() {
       <div className="container-page grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
         <div>
           <p className="section-label mb-6">Contact</p>
-          <h2 className="display text-[clamp(3.5rem,12vw,9rem)]">
+          <h2 className="display text-[clamp(3rem,8vw,6rem)]">
             Let&apos;s talk<span className="text-accent">.</span>
           </h2>
         </div>

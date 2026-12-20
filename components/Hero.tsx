@@ -6,9 +6,9 @@ export function Hero() {
   const [first, second] = profile.headline;
 
   return (
-    <section className="container-page grid gap-12 pb-16 pt-12 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:pb-24">
+    <section className="container-page grid gap-8 pb-8 pt-12 md:pb-12 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12">
       <div className="min-w-0">
-        <h1 className="display break-words text-[clamp(2.5rem,7vw,6rem)]">
+        <h1 className="display break-words text-[clamp(2.25rem,5vw,4rem)]">
           <span className="block">{first}</span>
           <span className="block">{second.slice(0, -1)}<span className="text-accent">{second.slice(-1)}</span></span>
         </h1>
