@@ -13,7 +13,18 @@ export default function Agent({index,active}:{index:number;active:boolean}){
   },[active]);
   useEffect(()=>{
     const el=canvas.current!;
-    const renderer=new T.WebGLRenderer({canvas:el,alpha:true,antialias:true});
+    const context=el.getContext("webgl2",{alpha:true,antialias:true});
+    if(!context){
+      const ctx=el.getContext("2d");
+      if(ctx){
+        el.width=el.height=400;
+        ctx.font="160px sans-serif";
+        ctx.textAlign="center";
+        ctx.fillText(["📄","🛠️","🔍"][index],200,255);
+      }
+      return;
+    }
+    const renderer=new T.WebGLRenderer({canvas:el,context,alpha:true,antialias:true});
     const scene=new T.Scene(),camera=new T.OrthographicCamera(-2.55,2.55,2.55,-2.55,.1,40);
     camera.position.set(0,1.25,11);
     camera.lookAt(0,0,0);
@@ -26,7 +37,7 @@ export default function Agent({index,active}:{index:number;active:boolean}){
     let frame=0,visible=false,last=-100;
     const draw=(t:number)=>{
       frame=requestAnimationFrame(draw);
-      if(t-last<30)return;
+      if(!reduce.matches && t-last<30)return;
       last=t;
       const {active,start}=spin.current;
       const p=reduce.matches?1:Math.min(1,Math.max(0,(t-start)/950));
