@@ -5,7 +5,7 @@ import {makeAgent} from "./agentModel";
 
 export default function Agent({index,active}:{index:number;active:boolean}){
   const canvas=useRef<HTMLCanvasElement>(null);
-  const turn=useRef(0), drag=useRef<number|null>(null);
+  const turn=useRef(0);
   const spin=useRef({active:false,start:0});
   useEffect(()=>{
     turn.current=0;
@@ -61,20 +61,17 @@ export default function Agent({index,active}:{index:number;active:boolean}){
     });
     resize.observe(el);
     reduce.addEventListener("change",wake);
-    el.addEventListener("pointermove",wake);
+
     el.addEventListener("keydown",wake);
     return ()=>{
       io.disconnect();resize.disconnect();cancelAnimationFrame(frame);
       reduce.removeEventListener("change",wake);
-      el.removeEventListener("pointermove",wake);el.removeEventListener("keydown",wake);
+      el.removeEventListener("keydown",wake);
       scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();o.material.dispose()}});
       renderer.dispose();
     };
   },[index]);
-  return <canvas ref={canvas} aria-label="Rotate agent with left and right arrows" tabIndex={active?0:-1}
+  return <canvas ref={canvas} aria-label="Swipe to switch projects. Use arrow keys to rotate this agent." tabIndex={active?0:-1}
     className={`block aspect-square w-full ${active?"touch-pan-y cursor-grab active:cursor-grabbing":"pointer-events-none"}`}
-    onPointerDown={e=>{if(active){drag.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)}}}
-    onLostPointerCapture={()=>drag.current=null}
-    onPointerMove={e=>{if(drag.current!==null){turn.current+=(e.clientX-drag.current)*.018;drag.current=e.clientX}}}
     onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();turn.current+=e.key==="ArrowLeft"?-.35:.35}}}/>;
 }

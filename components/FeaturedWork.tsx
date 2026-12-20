@@ -16,6 +16,12 @@ const lessons=[
 
 export function FeaturedWork(){
   const [id,setId]=useState(-1);
+  const gesture=useRef<{x:number;y:number;pointer:number}|null>(null);
+  const direction=useRef(1);
+  function step(delta:number){
+    direction.current=delta;
+    setId(current=>(current+delta+featuredProjects.length)%featuredProjects.length);
+  }
   const selected=featuredProjects[id];
   const back=useRef<HTMLButtonElement>(null);
   const section=useRef<HTMLElement>(null);
@@ -44,13 +50,29 @@ export function FeaturedWork(){
       {selected&&<div className="mb-4 flex items-center justify-between text-sm">
         <button ref={back} onClick={()=>setId(-1)} className="flex items-center gap-2 py-3 hover:text-accent"><ArrowLeft size={17}/>All projects</button>
         <div className="flex items-center gap-3">
-          <button className="p-3 hover:text-accent" aria-label="Previous project" onClick={()=>setId((id+2)%3)}><ArrowLeft size={18}/></button>
+          <span className="hidden text-xs text-muted sm:inline">Swipe to explore</span>
+          <button className="p-3 hover:text-accent" aria-label="Previous project" onClick={()=>step(-1)}><ArrowLeft size={18}/></button>
           <span className="tabular-nums">0{id+1} / 03</span>
-          <button className="p-3 hover:text-accent" aria-label="Next project" onClick={()=>setId((id+1)%3)}><ArrowRight size={18}/></button>
+          <button className="p-3 hover:text-accent" aria-label="Next project" onClick={()=>step(1)}><ArrowRight size={18}/></button>
         </div>
       </div>}
       <div className={selected?"grid items-center gap-6 md:grid-cols-2":""}>
-        <div className={selected?"relative h-[min(78vw,330px)] md:order-last md:h-[min(46vw,540px)]":"relative h-[calc(min(32vw,360px)+108px)]"}>
+        <div
+          onPointerDown={e=>{
+            if(!expanded || !e.isPrimary || e.button!==0)return;
+            gesture.current={x:e.clientX,y:e.clientY,pointer:e.pointerId};
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerUp={e=>{
+            const start=gesture.current;
+            if(!start || start.pointer!==e.pointerId)return;
+            gesture.current=null;
+            const dx=e.clientX-start.x,dy=e.clientY-start.y;
+            if(Math.abs(dx)>Math.max(40,Math.abs(dy)*1.35))step(dx<0?1:-1);
+          }}
+          onPointerCancel={()=>gesture.current=null}
+          onLostPointerCapture={e=>{if(e.target===e.currentTarget)gesture.current=null}}
+          className={selected?"relative touch-pan-y select-none cursor-grab active:cursor-grabbing h-[min(78vw,330px)] md:order-last md:h-[min(46vw,540px)]":"relative h-[calc(min(32vw,360px)+108px)]"}>
           {featuredProjects.map((project,i)=>{
             const active=id===i;
             const hidden=!!selected&&!active;
@@ -69,7 +91,7 @@ export function FeaturedWork(){
             </motion.div>
           })}
         </div>
-        {selected&&<motion.article key={id} aria-live="polite" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.35}} className="space-y-6">
+        {selected&&<motion.article key={id} aria-live="polite" initial={reduced?false:{opacity:0,x:direction.current*22}} animate={{opacity:1,x:0}} transition={{duration:.42,ease:"easeOut"}} className="space-y-6">
           <div><p className="mb-2 text-sm font-semibold text-accent">{roles[id]}</p>
           <h3 className="text-3xl font-bold tracking-tight lg:text-4xl">{selected.title}</h3>
           <p className="mt-3 leading-relaxed text-muted">{selected.summary}</p></div>
