@@ -13,7 +13,7 @@ export function Contact() {
         </div>
         <div className="min-w-0">
           <p className="max-w-md leading-relaxed text-muted">
-            Email is the quickest way to reach me. I&apos;m based in London.
+            Have a data or AI role in mind? Send me the job description, location and a little about your team.
           </p>
           <a
             href={`mailto:${socials.email}`}

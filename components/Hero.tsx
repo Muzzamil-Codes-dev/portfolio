@@ -17,6 +17,7 @@ export function Hero() {
           <a href="#work" className="btn-primary">
             See my work <ArrowDown className="h-4 w-4" />
           </a>
+          <a href={`mailto:${socials.email}`} className="btn-ghost">Email me</a>
           {profile.cvHref ? (
             <a href={profile.cvHref} className="btn-ghost" download>
               Download CV <ArrowDown className="h-4 w-4" />

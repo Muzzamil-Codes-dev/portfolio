@@ -10,10 +10,10 @@ const inter = Inter({
 });
 
 const description =
-  "Muzzamil Rasully is a Financial Data Analyst at Société Générale in London. Explore his AI projects in retrieval, document analysis and bug triage.";
+  "Muzzamil Rasully is a Financial Data Analyst at Société Générale in London. Previously an AI Engineer at Ginseng. Explore Python, SQL, credit risk modelling and AI evaluation projects.";
 
 export const metadata: Metadata = {
-  title: "Muzzamil Rasully — Financial Data Analyst",
+  title: "Muzzamil Rasully — Financial Data Analyst & AI Engineer, London",
   description,
   authors: [{ name: "Muzzamil Rasully" }],
   openGraph: {

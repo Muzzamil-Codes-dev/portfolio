@@ -9,7 +9,7 @@ export const profile = {
   role: "Financial Data Analyst · Société Générale · London",
   location: "London",
   headline: "Who am I?",
-  intro: "I’m Muzzamil Rasully, a Financial Data Analyst at Société Générale in London. Previously, I worked as an AI Engineer at Ginseng and in data science at Xceedure Business Solutions.",
+  intro: "I’m Muzzamil Rasully, a Financial Data Analyst at Société Générale in London. I previously worked as an AI Engineer at Ginseng and a Data Science Intern at Xceedure Business Solutions. My work spans Python, SQL, machine learning and AI evaluation.",
   about:
     "Most of my work sits between a model and the people using it. I talk to the team that will use the system, design the API, decide what gets retrieved, validate what comes back and write the tests that stop a bad prompt change from reaching staging. I have a BSc in Mathematics from Queen Mary University of London.",
   cvHref: undefined as string | undefined,
@@ -135,14 +135,18 @@ export type ExperienceItem = { role: string; company: string; dates: string; bul
 
 export const experience: ExperienceItem[] = [
   {
+    role: "Financial Data Analyst",
+    company: "Société Générale",
+    dates: "Present",
+    bullets: [],
+  },
+  {
     role: "Founder",
     company: "Sharpmind",
     dates: "Jul 2026 – Present",
     bullets: [
-      "Built and deployed an LLM agent for lead enquiries, scheduling and admin. It automates about 70% of routine tasks and cut response times from 2–3 hours to under 10 minutes.",
-      "Tuned prompts and guardrails across 100+ live conversations with A/B tests, cutting manual intervention by a further 60% or so.",
-      "Ran discovery with students and parents and tracked engagement from first response to retention, using it to decide what to improve next.",
-      "Grew the tutoring agency to 25+ students and teach maths, science and computer science in small groups.",
+      "Grew a tutoring business to more than 25 students. Built an AI assistant that handles about 70% of routine enquiries, scheduling and administration.",
+      "Cut response times from 2–3 hours to under 10 minutes.",
     ],
   },
   {
@@ -150,10 +154,9 @@ export const experience: ExperienceItem[] = [
     company: "Ginseng",
     dates: "Aug 2025 – Aug 2026",
     bullets: [
-      "Built a 300-case evaluation suite for classification, extraction and summarisation. It blocked 14 critical regressions from reaching staging, 5 of them hallucinations, and production incidents fell by 40%. GitHub Actions gates blocked releases that failed schema or classification checks.",
-      "Worked in a team of three on Action Sync, an internal assistant used by about 200 staff. It creates Jira tickets over MCP, joins meetings to take notes and summarises uploaded documents.",
-      "Ran stakeholder discovery with clients and wrote up system behaviour, limitations and trade-offs in plain language.",
-      "Presented a reusable metric and data-definition standard to directors across six client portfolios, and all six adopted it. Led the 10-person initiative behind it.",
+      "Built a 300-case evaluation suite that caught 14 critical errors before staging, including five hallucinations. Production incidents fell by 40%.",
+      "Co-developed an AI assistant used by about 200 staff to create Jira tickets, take meeting notes and summarise documents.",
+      "Led a team of ten that standardised reporting metrics across six client portfolios.",
     ],
   },
   {
@@ -161,7 +164,7 @@ export const experience: ExperienceItem[] = [
     company: "Flatpay",
     dates: "Dec 2025 – Feb 2026",
     bullets: [
-      "Sold payment technology directly to business owners, learning how each business ran and explaining technical products and commercial trade-offs in plain language.",
+      "Sold payment technology to business owners, matching products to their workflows and explaining costs and technical trade-offs.",
     ],
   },
   {
@@ -169,8 +172,8 @@ export const experience: ExperienceItem[] = [
     company: "Xceedure Business Solutions",
     dates: "Mar 2025 – Aug 2025",
     bullets: [
-      "Cleaned and validated 30,000+ operational records in Python and SQL, reducing reporting inaccuracies by 15%.",
-      "Built scikit-learn, XGBoost and LightGBM models with feature engineering and cross-validation, and reported findings in Power BI.",
+      "Used Python and SQL to validate more than 30,000 records, reducing reporting inaccuracies by 15%.",
+      "Built and cross-validated models with scikit-learn, XGBoost and LightGBM. Presented results in Power BI.",
     ],
   },
 ];

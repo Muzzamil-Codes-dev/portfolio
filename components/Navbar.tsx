@@ -20,7 +20,7 @@ export function Navbar({ base = "" }: { base?: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-ink bg-bg/90 backdrop-blur">
       <nav className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-1.5 font-mono text-sm font-semibold uppercase tracking-[0.14em]">
+        <Link href="/" className="flex items-center gap-1.5 font-sans text-base font-bold tracking-tight sm:text-lg">
           {profile.name}
           <span className="h-2 w-2 bg-accent" aria-hidden />
         </Link>
