@@ -5,11 +5,9 @@ import type { Project } from "@/lib/data";
 /** `featured` lays the card out side by side on large screens so the first project leads. */
 export function ProjectCard({
   project,
-  index,
   featured = false,
 }: {
   project: Project;
-  index: number;
   featured?: boolean;
 }) {
   return (
@@ -20,17 +18,9 @@ export function ProjectCard({
           featured ? "lg:min-h-[340px] lg:w-1/2 lg:p-8" : ""
         }`}
       >
-        <div className="flex items-center justify-between font-mono text-xs">
-          <span className="text-panel-ink/75">{String(index + 1).padStart(2, "0")}</span>
-          {project.badge ? (
-            <span className="border border-panel-ink/30 px-2 py-0.5 uppercase tracking-[0.14em] text-panel-ink/75">
-              {project.badge}
-            </span>
-          ) : null}
-        </div>
         <div>
           <h3
-            className={`display transition-colors duration-150 group-hover:text-accent ${
+            className={`display transition-colors duration-150 group-hover:text-[#ffc93c] ${
               featured ? "text-4xl lg:text-6xl" : "text-3xl"
             }`}
           >

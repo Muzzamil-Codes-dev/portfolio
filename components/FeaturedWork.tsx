@@ -14,7 +14,7 @@ export function FeaturedWork() {
         <div className="grid gap-6 md:grid-cols-2">
           {featuredProjects.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06} className={`h-full ${i === 0 ? "md:col-span-2" : ""}`}>
-              <ProjectCard project={p} index={i} featured={i === 0} />
+              <ProjectCard project={p} featured={i === 0} />
             </Reveal>
           ))}
         </div>
