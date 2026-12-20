@@ -3,14 +3,13 @@ import { profile, socials } from "@/lib/data";
 import { Signal } from "@/components/Signal";
 
 export function Hero() {
-  const [first, second] = profile.headline;
+  const { headline } = profile;
 
   return (
     <section className="container-page grid gap-8 pb-8 pt-12 md:pb-12 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12">
       <div className="min-w-0">
         <h1 className="display break-words text-[clamp(2rem,5vw,4rem)]">
-          <span className="block">{first}</span>
-          <span className="block">{second.slice(0, -1)}<span className="text-accent">{second.slice(-1)}</span></span>
+          {headline.slice(0, -1)}<span className="text-accent">?</span>
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">{profile.intro}</p>
 

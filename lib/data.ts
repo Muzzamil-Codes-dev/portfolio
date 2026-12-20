@@ -8,8 +8,8 @@ export const profile = {
   name: "Muzzamil Rasully",
   role: "Financial Data Analyst · Société Générale · London",
   location: "London",
-  headline: ["What changed?", "And why?"] as [string, string],
-  intro: "I’m a Financial Data Analyst at Société Générale in London. Outside work, I build AI tools that trace answers back to their sources and flag what they can’t verify.",
+  headline: "Who am I?",
+  intro: "I’m Muzzamil Rasully, a Financial Data Analyst at Société Générale in London. Previously, I worked as an AI Engineer at Ginseng and in data science at Xceedure Business Solutions.",
   about:
     "Most of my work sits between a model and the people using it. I talk to the team that will use the system, design the API, decide what gets retrieved, validate what comes back and write the tests that stop a bad prompt change from reaching staging. I have a BSc in Mathematics from Queen Mary University of London.",
   cvHref: undefined as string | undefined,
