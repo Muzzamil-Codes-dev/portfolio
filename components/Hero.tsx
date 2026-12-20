@@ -11,7 +11,7 @@ export function Hero() {
         <p className="section-label mb-6">{profile.role}</p>
         <h1 className="display break-words text-[clamp(2.5rem,7vw,6rem)]">
           <span className="block">{first}</span>
-          <span className="block text-accent">{second}</span>
+          <span className="block">{second.slice(0, -1)}<span className="text-accent">{second.slice(-1)}</span></span>
         </h1>
         <p className="mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">{profile.intro}</p>
 

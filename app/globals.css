@@ -4,25 +4,25 @@
 
 /* Colours stored as raw "R G B" channels so Tailwind opacity modifiers work. */
 :root {
-  --bg: 255 255 255; /* white */
-  --surface: 245 245 245; /* #F5F5F5 */
-  --ink: 10 10 10; /* #0A0A0A */
-  --muted: 82 82 91; /* #52525B */
-  --accent: 215 38 30; /* #D7261E signal red */
-  --line: 10 10 10;
-  --panel: 10 10 10; /* dark project panels */
+  --bg: 217 218 220;
+  --surface: 255 255 255;
+  --ink: 43 45 49;
+  --muted: 67 69 74;
+  --accent: 115 76 0;
+  --line: 43 45 49;
+  --panel: 43 45 49;
   --panel-ink: 255 255 255;
 }
 
 .dark {
-  --bg: 10 10 10; /* #0A0A0A */
-  --surface: 23 23 23; /* #171717 */
-  --ink: 245 245 245; /* #F5F5F5 */
-  --muted: 161 161 170; /* #A1A1AA */
-  --accent: 239 59 48; /* #EF3B30 */
-  --line: 245 245 245;
-  --panel: 23 23 23;
-  --panel-ink: 245 245 245;
+  --bg: 43 45 49; /* #2B2D31 */
+  --surface: 53 55 61;
+  --ink: 255 255 255;
+  --muted: 217 218 220; /* #D9DADC */
+  --accent: 255 201 60; /* #FFC93C */
+  --line: 217 218 220;
+  --panel: 35 37 41;
+  --panel-ink: 255 255 255;
 }
 
 html {
@@ -60,7 +60,7 @@ body {
 
 ::selection {
   background-color: rgb(var(--accent));
-  color: #fff;
+  color: rgb(var(--bg));
 }
 
 @layer components {

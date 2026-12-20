@@ -28,7 +28,7 @@ export function PipelineVisual() {
   const reduce = useReducedMotion();
 
   return (
-    <figure className="relative border border-ink bg-[#BF1F17] p-5 text-white shadow-[8px_8px_0_0_rgb(var(--ink))] sm:p-8">
+    <figure className="relative border border-ink bg-panel p-5 text-white shadow-[8px_8px_0_0_rgb(var(--ink))] sm:p-8">
       <div className="mb-4 flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-white/90">
         <span>contract-rag / request path</span>
         <span aria-hidden className="hidden sm:inline">01 → 05</span>
@@ -44,7 +44,7 @@ export function PipelineVisual() {
             key={d}
             d={d}
             fill="none"
-            stroke="white"
+            stroke="#FFC93C"
             strokeOpacity={0.85}
             strokeWidth={1.5}
             strokeDasharray={i >= 3 ? "4 4" : undefined}
@@ -66,20 +66,20 @@ export function PipelineVisual() {
               width={n.w}
               height={H}
               rx={0}
-              className={n.tone === "accent" ? "fill-ink" : "fill-bg"}
+              className={n.tone === "accent" ? "fill-[#ffc93c]" : "fill-bg"}
               fillOpacity={1}
             />
             <text
               x={n.x + 14}
               y={n.y + 22}
-              className={`font-mono text-[13px] font-semibold ${n.tone === "accent" ? "fill-bg" : "fill-ink"}`}
+              className={`font-mono text-[13px] font-semibold ${n.tone === "accent" ? "fill-[#2b2d31]" : "fill-ink"}`}
             >
               {n.title}
             </text>
             <text
               x={n.x + 14}
               y={n.y + 40}
-              className={`font-sans text-xs ${n.tone === "accent" ? "fill-bg/75" : "fill-muted"}`}
+              className={`font-sans text-xs ${n.tone === "accent" ? "fill-[#2b2d31]" : "fill-muted"}`}
             >
               {n.sub}
             </text>
