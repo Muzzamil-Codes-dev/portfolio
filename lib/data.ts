@@ -6,14 +6,13 @@ import { Bot, FlaskConical, Server, Users } from "lucide-react";
 
 export const profile = {
   name: "Muzzamil Rasully",
-  role: "AI Engineer · Full Stack · London",
+  role: "Financial Data Analyst · Société Générale · London",
   location: "London",
-  headline: ["I work with customers", "to get AI into production."] as [string, string],
-  intro:
-    "I'm an AI engineer in London. At Sola I build and deploy LLM systems for client teams, most recently a document-processing app that cut handling time from 15 to 6 minutes per document. Before that I spent a year at Ginseng running stakeholder discovery, shipping LLM features and evaluation suites, and working in a team of three on an internal assistant for about 200 staff.",
+  headline: ["What changed?", "And why?"] as [string, string],
+  intro: "I’m a Financial Data Analyst at Société Générale in London. Outside work, I build AI tools that trace answers back to their sources and flag what they can’t verify.",
   about:
     "Most of my work sits between a model and the people using it. I talk to the team that will use the system, design the API, decide what gets retrieved, validate what comes back and write the tests that stop a bad prompt change from reaching staging. I have a BSc in Mathematics from Queen Mary University of London.",
-  cvHref: "/Muzzamil_Rasully_CV.pdf" as string | undefined,
+  cvHref: undefined as string | undefined,
 };
 
 export const socials = {
@@ -127,17 +126,6 @@ export const featuredProjects: Project[] = [
 export type ExperienceItem = { role: string; company: string; dates: string; bullets: string[] };
 
 export const experience: ExperienceItem[] = [
-  {
-    role: "AI Consultant",
-    company: "Sola",
-    dates: "Aug 2026 – Present",
-    bullets: [
-      "Built and deployed a FastAPI document-processing app with retrieval and schema-validated LLM extraction for a six-person operations team. Average handling time fell from 15 to 6 minutes per document across about 1,200 documents a month.",
-      "Moved ingestion onto a background queue so failed jobs retry without blocking users, and sent outputs that fail validation to human review.",
-      "Work in a small cross-functional team with little supervision, and flag when AI isn't the right fix for a problem.",
-      "Building agent systems in LangGraph and LangChain, with a supervisor agent checking specialist output against a schema before release.",
-    ],
-  },
   {
     role: "Founder",
     company: "Sharpmind",
