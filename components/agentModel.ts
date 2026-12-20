@@ -9,7 +9,7 @@ export function makeAgent(kind: number) {
   const gold = new T.MeshStandardMaterial({color:0xffbd18, emissive:0x764000});
   const led = new T.MeshBasicMaterial({color:0xffdb58});
   function part(parent:T.Group, material:T.Material, x:number,y:number,z:number,w:number,h:number,d:number,r=.09) {
-    const mesh = new T.Mesh(new RoundedBoxGeometry(w,h,d,3,r),material);
+    const mesh = new T.Mesh(new RoundedBoxGeometry(w,h,d,2,r),material);
     mesh.position.set(x,y,z);
     parent.add(mesh);
     return mesh;
@@ -29,7 +29,7 @@ export function makeAgent(kind: number) {
   part(root,graphite,0,.2,-.43,1,1.16,.55,.18);
   part(root,shell,0,.23,0,heavy?1.58:1.25,1.13,.88,.32);
   part(root,graphite,0,-.16,.43,.56,.085,.06);
-  part(root,gold,0,.33,.445,.34,.12,.05);
+  if(kind!==3)part(root,gold,0,.33,.445,.34,.12,.05);
   for(const side of [-1,1]){
     const s=side;
     const x=s*(heavy?.48:.37);
@@ -62,7 +62,18 @@ export function makeAgent(kind: number) {
   }
   part(head,shell,0,0,0,heavy?1.42:1.67,heavy?.91:1.19,1.16,heavy?.18:.42);
   part(head,glass,0,0,.41,heavy?1.33:1.57,heavy?.58:.86,.53,.26);
-  if(scout){
+  if(kind===3){
+    part(head,gold,0,.49,0,1.74,.36,1.28,.18);
+    part(head,gold,0,.36,.12,1.94,.095,1.56);
+    part(head,gold,0,.64,0,.19,.17,1.1);
+    for(const side of [-1,1]){
+      disc(head,graphite,side*.31,-.06,.68,.255,.1);
+      disc(head,glass,side*.31,-.06,.74,.205,.06);
+      disc(head,led,side*.31,-.06,.78,.098,.04);
+      part(root,graphite,side*.38,.3,.426,.12,.72,.06);
+    }
+    for(let j=0;j<3;j++)part(root,gold,(j-1)*.15,.15+j*.05,.49,.09,.12+j*.1,.05);
+  } else if(scout){
     for(const s of [-1,1]){
       disc(head,graphite,s*.36,0,.66,.34,.21);
       disc(head,gold,s*.36,0,.78,.265,.05);

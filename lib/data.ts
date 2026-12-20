@@ -121,6 +121,14 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/Muzzamil-Codes-dev/nlp-retrieval-rag-coursework",
     badge: "Coursework",
   },
+  {
+    slug: "credit-risk-prediction",
+    title: "Credit Risk Prediction",
+    summary: "I compared seven classifiers on loan default data, then used SHAP to explain which features influenced the predictions.",
+    result: "Tuned LightGBM reached 0.954 ROC-AUC on the test set, compared with 0.868 for logistic regression.",
+    tech: ["Python", "scikit-learn", "LightGBM", "SHAP"],
+    github: "https://github.com/Muzzamil-Codes-dev/credit-risk-prediction",
+  },
 ];
 
 export type ExperienceItem = { role: string; company: string; dates: string; bullets: string[] };

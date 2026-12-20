@@ -1,6 +1,6 @@
 /* Case-study content for /projects/[slug]. Facts come from the verified
    profile and the project repositories; keep each metric's context. */
-import { featuredProjects } from "@/lib/data";
+
 
 export type CaseStudy = {
   slug: string;
@@ -130,4 +130,4 @@ const studies: CaseStudy[] = [
 
 export const caseStudies: Record<string, CaseStudy> = Object.fromEntries(studies.map((s) => [s.slug, s]));
 
-export const caseStudySlugs: string[] = featuredProjects.map((p) => p.slug);
+export const caseStudySlugs: string[] = studies.map((p) => p.slug);

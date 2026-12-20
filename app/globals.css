@@ -132,3 +132,11 @@ body {
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .skill-panel:hover { transform: translateY(-4px); background-color: rgb(var(--surface)); }
 }
+
+@media (max-width:639px) {
+  .agent-lineup { width:50% !important; }
+  .agent-lineup:nth-child(odd) { left:25% !important; }
+  .agent-lineup:nth-child(even) { left:75% !important; }
+  .agent-lineup:nth-child(-n+2) { top:25% !important; }
+  .agent-lineup:nth-child(n+3) { top:75% !important; }
+}

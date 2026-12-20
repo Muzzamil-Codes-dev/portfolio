@@ -7,16 +7,26 @@ import {featuredProjects, socials} from "@/lib/data";
 import {SectionLabel} from "./SectionLabel";
 
 const Agent=dynamic(()=>import("./Agent"),{ssr:false});
-const roles=["The Analyst","The Debugger","The Retriever"];
+const roles=["The Analyst","The Debugger","The Retriever","The Engineer"];
 const lessons=[
   "Retrieval scores couldn’t reliably tell when a contract lacked an answer. The system now checks citations and withholds answers that fail validation.",
   "The test suite uses a simulated LLM. Coverage measures backend code paths, so it can’t establish how well a live model triages bugs.",
-  "Expanding queries with Flan-T5 didn’t improve retrieval. The simpler query was just as useful."
+  "Expanding queries with Flan-T5 didn’t improve retrieval. The simpler query was just as useful.",
+  "At the default threshold, precision was 97.8% but recall was 74.3%. Rebalancing caught more defaults at the cost of more false alarms."
 ];
 
 export function FeaturedWork(){
   const [id,setId]=useState(-1);
-  const gesture=useRef<{x:number;y:number;pointer:number}|null>(null);
+  const [ready,setReady]=useState(false);
+  const count=featuredProjects.length;
+  useEffect(()=>{
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){setReady(true);observer.disconnect()}
+    });
+    observer.observe(section.current!);
+    return ()=>observer.disconnect();
+  },[]);
+  const gesture=useRef<{x:number;y:number;pointer:number;time:number;twist:boolean}|null>(null);
   const direction=useRef(1);
   function step(delta:number){
     direction.current=delta;
@@ -50,9 +60,9 @@ export function FeaturedWork(){
       {selected&&<div className="mb-4 flex items-center justify-between text-sm">
         <button ref={back} onClick={()=>setId(-1)} className="flex items-center gap-2 py-3 hover:text-accent"><ArrowLeft size={17}/>All projects</button>
         <div className="flex items-center gap-3">
-          <span className="hidden text-xs text-muted sm:inline">Swipe to explore</span>
+          <span className="hidden text-xs text-muted sm:inline">Drag to rotate · Flick to switch</span>
           <button className="p-3 hover:text-accent" aria-label="Previous project" onClick={()=>step(-1)}><ArrowLeft size={18}/></button>
-          <span className="tabular-nums">0{id+1} / 03</span>
+          <span className="tabular-nums">0{id+1} / 0{count}</span>
           <button className="p-3 hover:text-accent" aria-label="Next project" onClick={()=>step(1)}><ArrowRight size={18}/></button>
         </div>
       </div>}
@@ -60,29 +70,31 @@ export function FeaturedWork(){
         <div
           onPointerDown={e=>{
             if(!expanded || !e.isPrimary || e.button!==0)return;
-            gesture.current={x:e.clientX,y:e.clientY,pointer:e.pointerId};
-            e.currentTarget.setPointerCapture(e.pointerId);
+            gesture.current={x:e.clientX,y:e.clientY,pointer:e.pointerId,time:e.timeStamp,twist:e.target instanceof HTMLCanvasElement};
+            if(e.target===e.currentTarget)e.currentTarget.setPointerCapture(e.pointerId);
           }}
           onPointerUp={e=>{
             const start=gesture.current;
             if(!start || start.pointer!==e.pointerId)return;
             gesture.current=null;
             const dx=e.clientX-start.x,dy=e.clientY-start.y;
-            if(Math.abs(dx)>Math.max(40,Math.abs(dy)*1.35))step(dx<0?1:-1);
+            if((!start.twist || Math.abs(dx)/Math.max(1,e.timeStamp-start.time)>.55) && Math.abs(dx)>Math.max(42,Math.abs(dy)*1.35))step(dx<0?1:-1);
           }}
           onPointerCancel={()=>gesture.current=null}
           onLostPointerCapture={e=>{if(e.target===e.currentTarget)gesture.current=null}}
-          className={selected?"relative touch-pan-y select-none cursor-grab active:cursor-grabbing h-[min(78vw,330px)] md:order-last md:h-[min(46vw,540px)]":"relative h-[calc(min(32vw,360px)+108px)]"}>
+          className={selected?"relative touch-pan-y select-none cursor-grab active:cursor-grabbing h-[min(78vw,330px)] md:order-last md:h-[min(46vw,540px)]":"relative h-[calc(100vw+176px)] sm:h-[calc(min(25vw,284px)+100px)]"}>
           {featuredProjects.map((project,i)=>{
             const active=id===i;
-            const hidden=!!selected&&!active;
-            return <motion.div layout={!reduced} transition={{layout:{duration:.68,ease:[.22,1,.36,1]}}} key={project.slug} aria-hidden={hidden}
-              className={`group/agent absolute top-1/2 transition-opacity duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${hidden?"pointer-events-none opacity-10":"opacity-100"}`}
-              style={{translate:"-50% -50%",left:selected?(active?"50%":(i+3-id)%3===1?"89%":"11%"):(i+.5)*100/3+"%",width:selected?(active?"90%":"21%"):"33.333%",zIndex:active?2:1}}>
+            const side=expanded&&!active;
+            const slot=(i-id+count)%count;
+            const x=expanded?[50,89,50,11][slot]:(i+.5)*100/count;
+            return <motion.div layout={!reduced} transition={{layout:{duration:.55,ease:[.22,1,.36,1]}}} key={project.slug}
+              className={`group/agent absolute transition-opacity duration-300 ${side?"opacity-60 hover:opacity-100 focus-within:opacity-100":"opacity-100"} ${expanded?"":"agent-lineup"}`}
+              style={{translate:"-50% -50%",top:side&&slot===2?"86%":active?"43%":"50%",left:x+"%",width:expanded?(active?"72%":slot===2?"15%":"22%"):"25%",zIndex:active?2:3}}>
               <div className="group relative mx-auto aspect-square w-full max-w-[330px] md:max-w-[480px]">
                 <div className="absolute inset-x-[23%] bottom-[4%] h-[8%] rounded-[100%] bg-black/30 blur-md"/>
-                <Agent index={i} active={active}/>
-                {!selected&&<button data-agent className="absolute inset-x-0 top-0 -bottom-[100px] z-10" aria-label={roles[i]+": "+project.title} onClick={()=>setId(i)}/>}
+                {ready&&<Agent index={i} active={active} small={side}/>}
+                {!active&&<button data-agent className={side?"absolute inset-0 z-10":"absolute inset-x-0 top-0 -bottom-[100px] z-10"} aria-label={roles[i]+": "+project.title} onClick={()=>{direction.current=slot===count-1?-1:1;setId(i)}}/>}
               </div>
               {!selected&&<div className="flex h-[100px] flex-col items-center px-1 pt-4 text-center group-hover/agent:text-accent">
                 <strong className="block text-sm tracking-tight sm:text-xl">{roles[i]} <span className="text-accent">↗</span></strong>
@@ -96,7 +108,7 @@ export function FeaturedWork(){
           <h3 className="text-3xl font-bold tracking-tight lg:text-4xl">{selected.title}</h3>
           <p className="mt-3 leading-relaxed text-muted">{selected.summary}</p></div>
           <dl className="space-y-4 text-sm leading-relaxed">
-            {["Tech stack","Results",id===1?"Test limitation":"What failed"].map((label,n)=><div key={label}><dt className="font-semibold">{label}</dt><dd className="mt-1 text-muted">{[selected.tech.join(" · "),selected.result,lessons[id]][n]}</dd></div>)}
+            {["Tech stack","Results",id===1?"Test limitation":id===3?"Trade-off":"What failed"].map((label,n)=><div key={label}><dt className="font-semibold">{label}</dt><dd className="mt-1 text-muted">{[selected.tech.join(" · "),selected.result,lessons[id]][n]}</dd></div>)}
           </dl>
           {selected.github?<a className="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent" href={selected.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16}/></a>:<p className="text-sm text-muted">Private repository</p>}
         </motion.article>}
