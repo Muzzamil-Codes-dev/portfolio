@@ -17,12 +17,12 @@ export function Experience() {
                   <p className="mt-1 font-medium">{job.company}</p>
                   <p className="mt-2 text-sm text-muted">{i===0?"Current role · London":job.dates}</p>
                 </div>
-                {job.bullets.length ? (
+
                   <ul className="max-w-[70ch] space-y-3 text-[15px] leading-relaxed text-muted">
                     {job.bullets.map(b=><li key={b}>{b}</li>)}
                   </ul>
-                ) : (
-                  <a className="flex w-fit items-center gap-2 self-center text-sm font-semibold hover:text-accent" href={`mailto:${socials.email}`}>
+                {i === 0 && (
+                  <a className="flex w-fit items-center gap-2 self-center lg:col-start-2 lg:-mt-5 text-sm font-semibold hover:text-accent" href={`mailto:${socials.email}`}>
                     Discuss a role <ArrowUpRight className="h-4 w-4 text-accent" />
                   </a>
                 )}

@@ -9,8 +9,8 @@ export const profile = {
   role: "Financial Data Analyst · Société Générale · London",
   location: "London",
   headline: "I build AI systems with the teams who use them.",
-  intro: "I work with clients to define the problem, build the API and interface, and test how the system performs after deployment. As an AI Engineer at Ginseng, I built a 300-case evaluation suite that caught 14 critical errors before staging.",
-  background: "I’m now a Financial Data Analyst at Société Générale in London. I started in data science at Xceedure Business Solutions.",
+  intro: "I work with clients to understand their workflow, design the system and choose the right tools. I build the APIs and user interface, then test where the system can fail. My evaluations check how well answers hold up when evidence is incomplete or inputs change. I also test for security risks.",
+  background: "I’m a Financial Data Analyst at Société Générale in London, where I build AI agents for front- and middle-office teams. Previously, I worked in AI engineering at Ginseng and data science at Xceedure.",
   about:
     "Most of my work sits between a model and the people using it. I talk to the team that will use the system, design the API, decide what gets retrieved, validate what comes back and write the tests that stop a bad prompt change from reaching staging. I have a BSc in Mathematics from Queen Mary University of London.",
   cvHref: undefined as string | undefined,
@@ -176,7 +176,11 @@ export const experience: ExperienceItem[] = [
     role: "Financial Data Analyst",
     company: "Société Générale",
     dates: "Present",
-    bullets: [],
+    bullets: [
+      "Work directly with clients and partner with front- and middle-office teams to analyse companies, profit and loss (P&L) and the sales portfolio.",
+      "Build AI agents and automation tools to handle repetitive tasks in the teams’ existing workflows.",
+      "Produce 20 reports a month, including analysis of risk-weighted assets (RWA), sales pipelines and facilities across Payments and Cash Management (PCM) and Trade Finance.",
+    ],
   },
   {
     role: "Founder",
