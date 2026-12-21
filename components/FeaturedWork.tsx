@@ -8,13 +8,6 @@ import {SectionLabel} from "./SectionLabel";
 
 const Agent=dynamic(()=>import("./Agent"),{ssr:false});
 const roles=["The Analyst","The Debugger","The Retriever","The Engineer"];
-const lessons=[
-  "Retrieval scores couldn’t reliably tell when a contract lacked an answer. The system now checks citations and withholds answers that fail validation.",
-  "The test suite uses a simulated LLM. Coverage measures backend code paths, so it can’t establish how well a live model triages bugs.",
-  "Expanding queries with Flan-T5 didn’t improve retrieval. The simpler query was just as useful.",
-  "At the default threshold, precision was 97.8% but recall was 74.3%. Rebalancing caught more defaults at the cost of more false alarms."
-];
-
 export function FeaturedWork(){
   const [id,setId]=useState(-1);
   const [ready,setReady]=useState(false);
@@ -66,7 +59,7 @@ export function FeaturedWork(){
           <button className="p-3 hover:text-accent" aria-label="Next project" onClick={()=>step(1)}><ArrowRight size={18}/></button>
         </div>
       </div>}
-      <div className={selected?"grid items-center gap-6 md:grid-cols-2":""}>
+      <div className={selected?"grid items-start gap-6 md:grid-cols-2":""}>
         <div
           onPointerDown={e=>{
             if(!expanded || !e.isPrimary || e.button!==0)return;
@@ -82,7 +75,7 @@ export function FeaturedWork(){
           }}
           onPointerCancel={()=>gesture.current=null}
           onLostPointerCapture={e=>{if(e.target===e.currentTarget)gesture.current=null}}
-          className={selected?"relative touch-pan-y select-none cursor-grab active:cursor-grabbing h-[min(78vw,330px)] md:order-last md:h-[min(46vw,540px)]":"relative h-[calc(100vw+176px)] sm:h-[calc(min(25vw,284px)+100px)]"}>
+          className={selected?"relative touch-pan-y select-none cursor-grab active:cursor-grabbing h-[min(78vw,330px)] md:order-last md:sticky md:top-24 md:h-[min(46vw,540px)]":"relative h-[calc(100vw+248px)] sm:h-[calc(min(25vw,284px)+136px)]"}>
           {featuredProjects.map((project,i)=>{
             const active=id===i;
             const side=expanded&&!active;
@@ -94,11 +87,12 @@ export function FeaturedWork(){
               <div className="group relative mx-auto aspect-square w-full max-w-[330px] md:max-w-[480px]">
                 <div className="absolute inset-x-[23%] bottom-[4%] h-[8%] rounded-[100%] bg-black/30 blur-md"/>
                 {ready&&<Agent index={i} active={active} small={side}/>}
-                {!active&&<button data-agent className={side?"absolute inset-0 z-10":"absolute inset-x-0 top-0 -bottom-[100px] z-10"} aria-label={roles[i]+": "+project.title} onClick={()=>{direction.current=slot===count-1?-1:1;setId(i)}}/>}
+                {!active&&<button data-agent className={side?"absolute inset-0 z-10":"absolute inset-x-0 top-0 -bottom-[136px] z-10"} aria-label={roles[i]+": "+project.title} onClick={()=>{direction.current=slot===count-1?-1:1;setId(i)}}/>}
               </div>
-              {!selected&&<div className="flex h-[100px] flex-col items-center px-1 pt-4 text-center group-hover/agent:text-accent">
-                <strong className="block text-sm tracking-tight sm:text-xl">{roles[i]} <span className="text-accent">↗</span></strong>
+              {!selected&&<div className="flex h-[136px] flex-col items-center px-1 pt-4 text-center group-hover/agent:text-accent">
+                <strong className="block text-sm tracking-tight lg:text-xl sm:text-base">{roles[i]} <span className="text-accent">↗</span></strong>
                 <span className="mt-2 block text-xs text-muted sm:text-sm">{project.title}</span>
+                <span className="mt-2 block text-xs font-semibold text-accent">{project.highlight}</span>
               </div>}
             </motion.div>
           })}
@@ -108,8 +102,21 @@ export function FeaturedWork(){
           <h3 className="text-3xl font-bold tracking-tight lg:text-4xl">{selected.title}</h3>
           <p className="mt-3 leading-relaxed text-muted">{selected.summary}</p></div>
           <dl className="space-y-4 text-sm leading-relaxed">
-            {["Tech stack","Results",id===1?"Test limitation":id===3?"Trade-off":"What failed"].map((label,n)=><div key={label}><dt className="font-semibold">{label}</dt><dd className="mt-1 text-muted">{[selected.tech.join(" · "),selected.result,lessons[id]][n]}</dd></div>)}
+            <div><dt className="font-semibold">Result</dt><dd className="mt-1 text-muted">{selected.result}</dd></div>
+            <div><dt className="font-semibold">{selected.slug==="bug-triage"?"Agent evals":"Evaluation"}</dt><dd className="mt-1 text-muted">{selected.evaluation}</dd></div>
+            <div><dt className="font-semibold">Limitation</dt><dd className="mt-1 text-muted">{selected.limitation}</dd></div>
           </dl>
+          <div className="border-t border-ink/20 pt-4 text-sm">
+            <h4 className="mb-3 font-semibold">How I built it</h4>
+            <dl className="space-y-3">
+              {selected.implementation.map(([layer, detail])=>(
+                <div key={layer} className="grid gap-1 leading-relaxed sm:grid-cols-[7.5rem_1fr]">
+                  <dt className="font-medium text-accent">{layer}</dt>
+                  <dd className="text-muted">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           {selected.github?<a className="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent" href={selected.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16}/></a>:<p className="text-sm text-muted">Private repository</p>}
         </motion.article>}
       </div>

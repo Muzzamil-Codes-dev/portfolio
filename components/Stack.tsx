@@ -37,13 +37,13 @@ const icons: Record<string, IconType> = {
   Vite: SiVite,
 };
 
-const groups: StackGroup[] = ["Languages", "Backend", "AI", "Data & Cloud", "Front end"];
+const groups: StackGroup[] = ["Languages", "Backend", "AI", "Evaluation & CI", "Data & Cloud", "Front end"];
 
 export function Stack() {
   return (
     <section id="stack" className="section">
       <div className="container-page">
-        <SectionLabel right="Tools I use day to day">Stack</SectionLabel>
+        <SectionLabel right="Tools and methods">Stack</SectionLabel>
         <div className="space-y-6">
           {groups.map((g) => (
             <div key={g} className="grid gap-3 md:grid-cols-[200px_1fr] md:gap-10">

@@ -8,8 +8,9 @@ export const profile = {
   name: "Muzzamil Rasully",
   role: "Financial Data Analyst · Société Générale · London",
   location: "London",
-  headline: "Who am I?",
-  intro: "I’m Muzzamil Rasully, a Financial Data Analyst at Société Générale in London. I previously worked as an AI Engineer at Ginseng and a Data Science Intern at Xceedure Business Solutions. My work spans Python, SQL, machine learning and AI evaluation.",
+  headline: "I build AI systems with the teams who use them.",
+  intro: "I work with clients to define the problem, build the API and interface, and test how the system performs after deployment. As an AI Engineer at Ginseng, I built a 300-case evaluation suite that caught 14 critical errors before staging.",
+  background: "I’m now a Financial Data Analyst at Société Générale in London. I started in data science at Xceedure Business Solutions.",
   about:
     "Most of my work sits between a model and the people using it. I talk to the team that will use the system, design the API, decide what gets retrieved, validate what comes back and write the tests that stop a bad prompt change from reaching staging. I have a BSc in Mathematics from Queen Mary University of London.",
   cvHref: undefined as string | undefined,
@@ -57,29 +58,49 @@ export type Capability = { n: string; title: string; body: string; tools: string
 
 export const capabilities: Capability[] = [
   {
-    n: "01",
-    title: "Backend & APIs",
-    body: "Typed APIs, queues, databases and deployment, with retries, validation and monitoring.",
-    tools: ["Python", "FastAPI", "Pydantic", "PostgreSQL", "Docker", "AWS"],
+    "n": "01",
+    "title": "Client delivery",
+    "body": "I work with users to map a workflow, agree on success criteria and turn feedback into changes to the product.",
+    "tools": [
+      "Discovery",
+      "Prototyping",
+      "React",
+      "TypeScript"
+    ]
   },
   {
-    n: "02",
-    title: "Agentic systems",
-    body: "Multi-step agents that plan, call tools and check each other's output, with a person in the loop where mistakes are costly.",
-    tools: ["LangGraph", "LangChain", "LangSmith", "MCP", "Claude API", "Grok"],
+    "n": "02",
+    "title": "AI agents & APIs",
+    "body": "I build Python services that coordinate tool calls, validate structured output and pause for human approval.",
+    "tools": [
+      "LangGraph",
+      "FastAPI",
+      "Pydantic",
+      "MCP"
+    ]
   },
   {
-    n: "03",
-    title: "RAG & retrieval",
-    body: "Chunking, embeddings, hybrid search and reranking, measured with recall and citation precision.",
-    tools: ["FAISS", "BM25", "Embeddings", "Cross-encoders", "SQL"],
+    "n": "03",
+    "title": "Retrieval & ML",
+    "body": "I compare search and machine learning models against simple baselines, then investigate the cases they miss.",
+    "tools": [
+      "FAISS",
+      "BM25",
+      "scikit-learn",
+      "LightGBM"
+    ]
   },
   {
-    n: "04",
-    title: "Front end",
-    body: "React and TypeScript interfaces for the systems above, including this site.",
-    tools: ["React", "TypeScript", "Next.js", "Tailwind", "Vite"],
-  },
+    "n": "04",
+    "title": "Evals & deployment",
+    "body": "I test prompts and models against labelled cases, block regressions in CI and trace failed runs.",
+    "tools": [
+      "pytest",
+      "GitHub Actions",
+      "OpenTelemetry",
+      "AWS"
+    ]
+  }
 ];
 
 export type Project = {
@@ -87,6 +108,10 @@ export type Project = {
   title: string;
   summary: string;
   result: string;
+  highlight: string;
+  evaluation: string;
+  limitation: string;
+  implementation: [string, string][];
   tech: string[];
   github?: string;
   badge?: "Private repo" | "Client work" | "Coursework";
@@ -96,27 +121,36 @@ export const featuredProjects: Project[] = [
   {
     slug: "contract-rag",
     title: "Contract Intelligence RAG",
-    summary:
-      "Ask a question about a commercial contract and get an answer that quotes the exact clause, or \"insufficient evidence\" when the contract doesn't say.",
-    result: "88.2% correct on 5 held-out contracts",
+    summary: "I built a contract search API that returns the supporting clause with each answer. If it can’t verify a claim, it withholds the answer.",
+    highlight: "88.2% correct on held-out contracts",
+    result: "An LLM grader marked 45 of 51 answers correct across five held-out contracts. Citation precision was 100% on that set.",
+    evaluation: "I measured retrieval separately from answer quality. Recall@5 was 93.5%. The pipeline checks that quotes and numbers match the source before returning an answer.",
+    limitation: "High retrieval scores also appeared on unanswerable questions. I replaced the score cutoff with evidence checks and used SQL for questions spanning many contracts.",
+    implementation: [["Python", "FastAPI serves requests. LangGraph coordinates retrieval, generation and validation."], ["Search", "BM25 matches terms and FAISS searches BGE embeddings."], ["Data", "PyMuPDF extracts clauses. SQL stores a searchable contract register."]],
     tech: ["Python", "FastAPI", "LangGraph", "FAISS", "BM25", "SQL"],
     badge: "Private repo",
   },
   {
     slug: "bug-triage",
     title: "Agentic Bug Triage",
-    summary:
-      "A LangGraph pipeline that turns a messy bug report into a structured triage, reviews its own work and waits for a person to approve it.",
-    result: "36 tests · 99% backend coverage",
+    summary: "I built a multi-agent workflow that investigates bug reports, proposes severity and next steps, then pauses for a reviewer to approve or revise the triage.",
+    highlight: "13 s to 0.5 s for repeat triage",
+    result: "Caching cut repeat triage time from about 13 seconds to 0.5 seconds. The private version classified severity correctly in 88% of 25 labelled cases.",
+    evaluation: "The evaluator checks grounding, completeness, consistency, severity policy and whether the proposed actions are useful. Failed checks trigger up to five revisions per review round.",
+    limitation: "The severity sample is small. The 36 automated tests cover 99% of backend lines using a simulated LLM, so they measure code coverage separately from live model quality.",
+    implementation: [["Python", "LangGraph plans parallel investigations. FastAPI and Pydantic validate requests and responses."], ["Review", "SQLite saves checkpoints. React and Vite power the human review interface."], ["Deployment", "I used an Amazon ECS sandbox on AWS to reproduce bugs and OpenTelemetry to trace the private workflow."]],
     tech: ["Python", "LangGraph", "FastAPI", "Pydantic", "React", "SQLite"],
     github: "https://github.com/Muzzamil-Codes-dev/Bug-Triage",
   },
   {
     slug: "nq-retrieval-rag",
     title: "Retrieval & RAG on Natural Questions",
-    summary:
-      "A retrieval pipeline built up from a TF-IDF baseline through dense, hybrid and cross-encoder reranking, then wired into a FAISS and Flan-T5 RAG pipeline.",
-    result: "93.8% Recall@1 vs 54.8% TF-IDF",
+    summary: "I built a question-answering pipeline and tested whether semantic search and reranking could retrieve better evidence than keyword matching alone.",
+    highlight: "93.8% Recall@1 across 871 queries",
+    result: "The top result contained the relevant passage for 93.8% of queries, up from 54.8% with TF-IDF.",
+    evaluation: "I compared keyword, dense and hybrid retrieval on the same 871 Natural Questions queries, then reviewed missed passages.",
+    limitation: "Expanding queries with Flan-T5 didn’t improve retrieval. Recall@1 measures the retrieved evidence, so it can’t establish whether the generated answer is correct.",
+    implementation: [["Python", "scikit-learn supplies the TF-IDF baseline. Sentence Transformers encodes queries with MiniLM."], ["Retrieval", "FAISS finds candidates. Reciprocal rank fusion combines rankings before a cross-encoder reranks them."], ["Generation", "Flan-T5 generates answers from the retrieved passages."]],
     tech: ["Python", "FAISS", "MiniLM", "Cross-encoders", "TF-IDF", "Flan-T5"],
     github: "https://github.com/Muzzamil-Codes-dev/nlp-retrieval-rag-coursework",
     badge: "Coursework",
@@ -124,8 +158,12 @@ export const featuredProjects: Project[] = [
   {
     slug: "credit-risk-prediction",
     title: "Credit Risk Prediction",
-    summary: "I compared seven classifiers on loan default data, then used SHAP to explain which features influenced the predictions.",
-    result: "Tuned LightGBM reached 0.954 ROC-AUC on the test set, compared with 0.868 for logistic regression.",
+    summary: "I compared seven classifiers for loan default prediction and used SHAP to explain the features behind individual predictions.",
+    highlight: "0.954 test ROC-AUC with LightGBM",
+    result: "Tuned LightGBM achieved 0.954 ROC-AUC on the test set, compared with 0.868 for logistic regression.",
+    evaluation: "I used cross-validation to compare classifiers, then measured precision and recall on held-out loans at the default threshold.",
+    limitation: "Precision reached 97.8%, but recall was 74.3%. Rebalancing identified more defaulters at the cost of more false alarms.",
+    implementation: [["Python", "scikit-learn pipelines handle preprocessing and cross-validation."], ["Modelling", "RandomizedSearchCV tunes LightGBM, XGBoost and Random Forest."], ["Explainability", "SHAP shows how individual features contribute to a prediction."]],
     tech: ["Python", "scikit-learn", "LightGBM", "SHAP"],
     github: "https://github.com/Muzzamil-Codes-dev/credit-risk-prediction",
   },
@@ -156,7 +194,7 @@ export const experience: ExperienceItem[] = [
     bullets: [
       "Built a 300-case evaluation suite that caught 14 critical errors before staging, including five hallucinations. Production incidents fell by 40%.",
       "Co-developed an AI assistant used by about 200 staff to create Jira tickets, take meeting notes and summarise documents.",
-      "Led a team of ten that standardised reporting metrics across six client portfolios.",
+      "Worked with clients to define requirements and explain trade-offs. Led a team of ten that standardised reporting metrics across six client portfolios.",
     ],
   },
   {
@@ -184,7 +222,7 @@ export const education = {
   dates: "2022 – 2026",
 };
 
-export type StackGroup = "Languages" | "Backend" | "AI" | "Data & Cloud" | "Front end";
+export type StackGroup = "Languages" | "Backend" | "AI" | "Evaluation & CI" | "Data & Cloud" | "Front end";
 
 export const stack: { name: string; group: StackGroup }[] = [
   { name: "Python", group: "Languages" },
@@ -193,11 +231,22 @@ export const stack: { name: string; group: StackGroup }[] = [
   { name: "Java", group: "Languages" },
   { name: "C++", group: "Languages" },
   { name: "FastAPI", group: "Backend" },
+  { name: "REST APIs", group: "Backend" },
+  { name: "GraphQL", group: "Backend" },
+  { name: "Webhooks", group: "Backend" },
   { name: "Pydantic", group: "Backend" },
   { name: "PostgreSQL", group: "Backend" },
   { name: "SQLite", group: "Backend" },
   { name: "Docker", group: "Backend" },
-  { name: "GitHub Actions", group: "Backend" },
+  { name: "GitHub Actions", group: "Evaluation & CI" },
+  { name: "pytest", group: "Evaluation & CI" },
+  { name: "LLM-as-a-judge", group: "Evaluation & CI" },
+  { name: "Regression testing", group: "Evaluation & CI" },
+  { name: "OpenTelemetry", group: "Evaluation & CI" },
+  { name: "MCP", group: "AI" },
+  { name: "Amazon ECS", group: "Data & Cloud" },
+  { name: "LightGBM", group: "Data & Cloud" },
+  { name: "SHAP", group: "Data & Cloud" },
   { name: "LangGraph", group: "AI" },
   { name: "LangChain", group: "AI" },
   { name: "LangSmith", group: "AI" },

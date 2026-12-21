@@ -11,7 +11,7 @@ export function Capabilities() {
   return (
     <section id="capabilities" className="section">
       <div className="container-page">
-        <SectionLabel right="Python first, TypeScript when needed">What I build</SectionLabel>
+        <SectionLabel right="From discovery to deployment">What I build</SectionLabel>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {capabilities.map((c, i) => (
             <article key={c.n} className="skill-panel">

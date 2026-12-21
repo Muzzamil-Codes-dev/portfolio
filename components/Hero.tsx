@@ -8,10 +8,12 @@ export function Hero() {
   return (
     <section className="container-page grid gap-8 pb-8 pt-12 md:pb-12 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12">
       <div className="min-w-0">
-        <h1 className="display break-words text-[clamp(2rem,5vw,4rem)]">
-          {headline.slice(0, -1)}<span className="text-accent">?</span>
+        <p className="mb-4 text-sm font-semibold text-accent">AI Engineer · Forward Deployed Engineer (FDE)</p>
+        <h1 className="display break-words text-[clamp(2.1rem,4.2vw,3.65rem)]">
+          {headline.slice(0, -1)}<span className="text-accent">.</span>
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">{profile.intro}</p>
+        <p className="mt-3 max-w-xl leading-relaxed text-muted">{profile.background}</p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a href="#work" className="btn-primary">

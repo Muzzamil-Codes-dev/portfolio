@@ -69,7 +69,8 @@ const studies: CaseStudy[] = [
       "The graph then pauses with interrupt() so a person can approve, reject or ask for a revision.",
       "SQLite checkpointing means a paused run survives a server restart. An LLM-response cache keyed on a hash of model, schema and prompt brings a repeat triage from about 13 s to 0.5 s.",
       "FastAPI exposes POST and GET /bug-triage and POST /bug-review with typed Pydantic models and explicit 404, 409 and 422 errors. A React and Vite UI sits on top.",
-      "A private version adds the Claude API, issue reproduction in an E2B sandbox, confidence-gated escalation to a human, a dead letter queue and OpenTelemetry tracing.",
+      "I used an Amazon ECS sandbox on AWS to reproduce reported bugs.",
+      "A private version adds the Claude API, confidence-gated escalation to a human, a dead letter queue and OpenTelemetry tracing.",
     ],
     decisions: [
       {
@@ -87,7 +88,7 @@ const studies: CaseStudy[] = [
       { label: "Severity accuracy", value: "88%", context: "25 labelled cases, private version; not a large benchmark" },
       { label: "Repeat triage", value: "13 s → 0.5 s", context: "with the LLM-response cache" },
     ],
-    stack: ["Python", "LangGraph", "FastAPI", "Pydantic", "SQLite", "React", "Vite", "pytest", "uv", "OpenAI API", "Claude API (private)", "E2B (private)", "OpenTelemetry (private)", "Docker (private)"],
+    stack: ["Python", "LangGraph", "FastAPI", "Pydantic", "SQLite", "React", "Vite", "pytest", "Amazon ECS (sandbox)", "uv", "OpenAI API", "Claude API (private)", "OpenTelemetry (private)", "Docker (private)"],
   },
   {
     slug: "nq-retrieval-rag",
