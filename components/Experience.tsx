@@ -20,6 +20,12 @@ export function Experience() {
 
                   <ul className="max-w-[70ch] space-y-3 text-[15px] leading-relaxed text-muted">
                     {job.bullets.map(b=><li key={b}>{b}</li>)}
+                    {job.highlights?.map(({ outcome, detail }) => (
+                      <li key={outcome} className="pt-2">
+                        <h4 className="mb-1 font-semibold text-ink">{outcome}</h4>
+                        <p>{detail}</p>
+                      </li>
+                    ))}
                   </ul>
                 {i === 0 && (
                   <a className="flex w-fit items-center gap-2 self-center lg:col-start-2 lg:-mt-5 text-sm font-semibold hover:text-accent" href={`mailto:${socials.email}`}>

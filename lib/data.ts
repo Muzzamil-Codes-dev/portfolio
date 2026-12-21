@@ -9,8 +9,8 @@ export const profile = {
   role: "Financial Data Analyst · Société Générale · London",
   location: "London",
   headline: "I build AI systems with the teams who use them.",
-  intro: "I work with clients to understand their workflow, design the system and choose the right tools. I build the APIs and user interface, then test where the system can fail. My evaluations check how well answers hold up when evidence is incomplete or inputs change. I also test for security risks.",
-  background: "I’m a Financial Data Analyst at Société Générale in London, where I build AI agents for front- and middle-office teams. Previously, I worked in AI engineering at Ginseng and data science at Xceedure.",
+  intro: "At Ginseng, I built AI systems that cut manual processing time by 30%. My 300-case evaluation suite caught 14 critical regressions before staging, including five hallucinations.",
+  background: "I work with clients from discovery through deployment, building APIs, interfaces and tests for reliability and security. Today I’m a Financial Data Analyst at Société Générale in London, building AI agents for front- and middle-office teams.",
   about:
     "Most of my work sits between a model and the people using it. I talk to the team that will use the system, design the API, decide what gets retrieved, validate what comes back and write the tests that stop a bad prompt change from reaching staging. I have a BSc in Mathematics from Queen Mary University of London.",
   cvHref: undefined as string | undefined,
@@ -169,7 +169,7 @@ export const featuredProjects: Project[] = [
   },
 ];
 
-export type ExperienceItem = { role: string; company: string; dates: string; bullets: string[] };
+export type ExperienceItem = { role: string; company: string; dates: string; highlights?: { outcome: string; detail: string }[]; bullets: string[] };
 
 export const experience: ExperienceItem[] = [
   {
@@ -196,9 +196,25 @@ export const experience: ExperienceItem[] = [
     company: "Ginseng",
     dates: "Aug 2025 – Aug 2026",
     bullets: [
-      "Built a 300-case evaluation suite that caught 14 critical errors before staging, including five hallucinations. Production incidents fell by 40%.",
-      "Co-developed an AI assistant used by about 200 staff to create Jira tickets, take meeting notes and summarise documents.",
-      "Worked with clients to define requirements and explain trade-offs. Led a team of ten that standardised reporting metrics across six client portfolios.",
+      "Worked with clients to define requirements and explain system limitations. Built and deployed Python services across six or more concurrent client workstreams.",
+    ],
+    highlights: [
+      {
+        outcome: "40% fewer production incidents",
+        detail: "I built 300 evaluation cases for classification, extraction and summarisation using Pydantic Evals, LLM-as-a-judge scoring and Logfire tracing. GitHub Actions blocked 14 critical regressions before staging, including five hallucinations.",
+      },
+      {
+        outcome: "30% less manual processing time",
+        detail: "I built retrieval-augmented generation (RAG) pipelines on AWS across 100,000+ records. I tuned chunking, vector search and reranking to ground answers in client data users had permission to access.",
+      },
+      {
+        outcome: "One assistant used by about 200 employees",
+        detail: "As one of three engineers, I helped build an internal assistant that managed Jira tickets through MCP, took meeting notes and answered questions about uploaded documents.",
+      },
+      {
+        outcome: "Six client portfolios adopted a shared reporting standard",
+        detail: "I led a team of ten across business functions to agree on metric definitions and presented the standard to directors across all six portfolios.",
+      },
     ],
   },
   {
@@ -244,6 +260,9 @@ export const stack: { name: string; group: StackGroup }[] = [
   { name: "Docker", group: "Backend" },
   { name: "GitHub Actions", group: "Evaluation & CI" },
   { name: "pytest", group: "Evaluation & CI" },
+  { name: "Pydantic Evals", group: "Evaluation & CI" },
+  { name: "Logfire", group: "Evaluation & CI" },
+  { name: "Drift monitoring", group: "Evaluation & CI" },
   { name: "LLM-as-a-judge", group: "Evaluation & CI" },
   { name: "Regression testing", group: "Evaluation & CI" },
   { name: "OpenTelemetry", group: "Evaluation & CI" },
