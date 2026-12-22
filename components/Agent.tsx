@@ -1,10 +1,13 @@
 "use client";
 import {useEffect,useRef} from "react";
 import * as T from "three";
+import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
 import {makeAgent} from "./agentModel";
 
 // One WebGL context for the entire gallery. Copy each frame into its own small canvas.
+const MAX=960;
 let shared:T.WebGLRenderer|undefined;
+let studio:T.WebGLRenderTarget|undefined;
 let clients=0;
 function acquire(){
   if(!shared){
@@ -12,7 +15,14 @@ function acquire(){
     const context=canvas.getContext("webgl2",{alpha:true,antialias:true});
     if(!context)return;
     shared=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
-    shared.setSize(640,640,false);
+    shared.setSize(MAX,MAX,false);
+    shared.toneMapping=T.NeutralToneMapping;
+    shared.shadowMap.enabled=true;
+    shared.shadowMap.type=T.PCFSoftShadowMap;
+    // Soft studio reflections, generated once and shared by every robot.
+    const pmrem=new T.PMREMGenerator(shared),room=new RoomEnvironment();
+    studio=pmrem.fromScene(room,.04);
+    room.dispose();pmrem.dispose();
   }
   clients++;
   return shared;
@@ -40,10 +50,16 @@ export default function Agent({index,active,small}:{index:number;active:boolean;
     const scene=new T.Scene(),camera=new T.OrthographicCamera(-2.55,2.55,2.55,-2.55,.1,40);
     camera.position.set(0,1.85,11);
     camera.lookAt(0,-.13,0);
-    const {stage,head,walk}=makeAgent(index);
-    scene.add(stage,new T.HemisphereLight(0xffffff,0x9099b0,1.65));
-    const key=new T.DirectionalLight(0xfff6eb,2.1),rim=new T.DirectionalLight(0xcde1ff,3);
+    const {stage,head,walk,blink}=makeAgent(index);
+    scene.environment=studio?.texture??null;
+    scene.environmentIntensity=.5;
+    scene.add(stage,new T.HemisphereLight(0xffffff,0x9a9a9a,.45));
+    const key=new T.DirectionalLight(0xfff3e2,1.9),rim=new T.DirectionalLight(0xeef3ff,1.6);
     key.position.set(-4,6,4);rim.position.set(3,2,-4);
+    key.castShadow=true;
+    key.shadow.mapSize.set(1024,1024);
+    key.shadow.normalBias=.025;key.shadow.bias=-.0005;key.shadow.radius=4;
+    Object.assign(key.shadow.camera,{left:-3.2,right:3.2,top:3.2,bottom:-3.2,near:1,far:16});
     scene.add(key,rim);
     const reduce=matchMedia("(prefers-reduced-motion: reduce)");
     let frame=0,visible=false,last=0;
@@ -61,16 +77,17 @@ export default function Agent({index,active,small}:{index:number;active:boolean;
       if(active&&!still&&!state.dragging&&t>state.until)state.angle+=dt*.00045;
       stage.rotation.y=active?state.angle-.25:[.78,.58,-.58,-.78][index]+Math.sin(clock*.72)*.12;
       walk(still?0:(t/(1650+index*55)+index*.29)%1,!still);
+      blink(still?2:t/1000);
       head.rotation.y=Math.sin(clock)*.13;
       head.rotation.z=Math.sin(clock*.7)*.04;
-      const size=Math.min(active?640:small?160:360,Math.max(96,Math.round(el.clientWidth*Math.min(devicePixelRatio,1.5))));
+      const size=Math.min(active?MAX:small?200:480,Math.max(96,Math.round(el.clientWidth*Math.min(devicePixelRatio,2))));
       if(el.width!==size)el.width=el.height=size;
       renderer.setViewport(0,0,size,size);
       renderer.setScissor(0,0,size,size);
       renderer.setScissorTest(true);
       renderer.render(scene,camera);
       ctx.clearRect(0,0,size,size);
-      ctx.drawImage(renderer.domElement,0,640-size,size,size,0,0,size,size);
+      ctx.drawImage(renderer.domElement,0,MAX-size,size,size,0,0,size,size);
     }
     const wake=()=>{if(visible&&!frame)frame=requestAnimationFrame(draw)};
     refresh.current=wake;
@@ -84,8 +101,9 @@ export default function Agent({index,active,small}:{index:number;active:boolean;
     return ()=>{
       io.disconnect();ro.disconnect();cancelAnimationFrame(frame);
       reduce.removeEventListener("change",wake);
-      scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();o.material.dispose()}});
-      if(--clients===0){renderer.dispose();shared=undefined;}
+      key.dispose();
+      scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});
+      if(--clients===0){studio?.dispose();studio=undefined;renderer.dispose();shared=undefined;}
     };
   },[index]);
   function rotate(delta:number){
